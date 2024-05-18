@@ -8,8 +8,9 @@ Build options:
 
 
 ## Supported Platforms
-- Builds tested on: **Windows, macOS, Linux, WASM / WebAssembly, Unity, Godot, MonoGame**.  
-  Untested: Android, iOS, tvOS.
+- Builds tested on:  
+  **Windows, macOS, Linux, WASM / WebAssembly, Unity, Godot, MonoGame**.  
+
 
 ## Assembly (dll)
 - The library is using only *verifiably safe code*. `<AllowUnsafeBlocks>false</AllowUnsafeBlocks>`.  
@@ -21,6 +22,7 @@ Build options:
 - Deterministic dll build.
 - No 3rd party dependencies.
 - It requires **Friflo.Json.Fliox** which is part of this repository.
+
 
 ## Build
 - Size: Friflo.Engine.ECS.dll: ~ 210 kb. Implementation: ~ 17.500 LOC.

@@ -6,5 +6,11 @@
 	"files.exclude": {
     },
     "cSpell.words": [
+        "Avalonia",
+        "sbyte",
+        "SIMD",
+        "typeof",
+        "ulong",
+        "ushort"
     ]
 }
