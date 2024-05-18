@@ -1,6 +1,4 @@
 
-# Library
-
 The library can be build on all platforms a .NET SDK is available.  
 Build options:
 - `dotnet` CLI       - Windows, macOS, Linux

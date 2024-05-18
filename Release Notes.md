@@ -1,5 +1,4 @@
 
-# Release Notes
 
 Features in this list are also explained in the Examples. Every new version is backward compatible earlier versions.  
 Exceptions are labeled as  **Breaking change** / **Changed behavior**. These changes are made only on rarely used features.
@@ -8,17 +7,17 @@ Exceptions are labeled as  **Breaking change** / **Changed behavior**. These cha
 
 - **1.28.0**    Optimize performance of `Add<>()`, `Set<>()` and `Remove<>()` introduced in **1.26.0**.
 
-- **1.26.0**    ![new](docs/images/new.svg) Features:  
+- **1.26.0**    ![new](images/new.svg) Features:  
                 Add 10 `CreateEntity()` overloads to create entities with components without any structural change in [EntityStoreExtensions](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/EntityStoreExtensions.md).  
                 Add 10 overloads to `Add<>()`, `Set<>()` and `Remove<>()` entity components with one/none structural change in [EntityExtensions](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/EntityExtensions.md).  
                 Add [ArchetypeQuery.ToEntityList()](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/ArchetypeQuery.ToEntityList().md) returning the entities as a list which can be used for structural changes.  
                 Emit events on create / delete entity via [EntityStore.OnEntityCreate](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/EntityStore.OnEntityCreate.md) and
                 [EntityStore.OnEntityDelete](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/EntityStore.OnEntityDelete.md).
 
-- **1.25.0**    ![new](docs/images/new.svg) Switched project to more permissive license LGPL v3.0. Before AGPL v3.0.
+- **1.25.0**    ![new](images/new.svg) Switched project to more permissive license LGPL v3.0. Before AGPL v3.0.
                 See [#41](https://github.com/friflo/Friflo.Json.Fliox/discussions/41).
 
-- **1.24.0**    ![new](docs/images/new.svg) Add support for component fields of type: `sbyte, ushort, uint, ulong`.
+- **1.24.0**    ![new](images/new.svg) Add support for component fields of type: `sbyte, ushort, uint, ulong`.
                 See [Issue #38](https://github.com/friflo/Friflo.Json.Fliox/issues/38).
 
 - **1.23.0**    Support integration in Unity as nuget package.  
