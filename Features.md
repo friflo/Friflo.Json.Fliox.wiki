@@ -17,9 +17,9 @@ You want best ECS performance?
 You get it! 😊  
 Without using unsafe code! 💪
 
-E.g Creating of 1.000.000 entities with two components: 13 ms.  
-Best ECS C++ implementation **pico_ecs**: 45ms  
-See: [C++ ECS Benchmarks - create-entities](https://github.com/abeimler/ecs_benchmark?tab=readme-ov-file#create-entities)
+E.g Creating 1.000.000 entities with two components: 13 ms.  
+Best ECS C++ implementation **pico_ecs**: 45 ms  
+See: [C++ ECS Benchmarks ⋅ Create Entities](https://github.com/abeimler/ecs_benchmark?tab=readme-ov-file#create-entities)
 
 
 - Uses array buffers and cache query instances -> no memory allocations after buffers are large enough.
