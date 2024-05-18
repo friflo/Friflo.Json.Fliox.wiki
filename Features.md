@@ -14,7 +14,8 @@ Friflo.Engine.ECS enables you integration in any C# based Game Engine and any .N
 ## Performance
 
 You want best ECS performance?  
-You get it! 😊
+You get it! 😊  
+Without using unsafe code! 💪
 
 E.g Creating of 1.000.000 entities with two components: 13 ms.  
 Best ECS C++ implementation **pico_ecs**: 45ms  
