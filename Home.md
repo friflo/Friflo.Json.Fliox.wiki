@@ -1,5 +1,5 @@
 
-## Friflo.Engine.ECS wiki
+## Friflo.Engine.ECS
 
 Welcome to the Friflo.Engine.ECS wiki. 👋
 
