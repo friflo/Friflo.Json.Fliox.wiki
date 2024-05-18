@@ -1,6 +1,8 @@
 
 ## Integration
 
+Friflo.Engine.ECS enables you integration in any C# based Game Engine and any .NET enterprise application.
+
 - **Unity** - ![new](images/new.svg) - Integration as nuget package. Tested 2022.3.20f1 (Mono & AOT/IL2CPP).  
     Use [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) to install nuget package **Friflo.Engine.ECS**. 1.23.0 or higher.
     Usage in [Unity script example](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-%E2%80%90-General#unity-update-script).
@@ -11,7 +13,15 @@
 
 ## Performance
 
-- Use array buffers and cache query instances -> no memory allocations after buffers are large enough.
+You want best ECS performance?  
+You get it! 😊
+
+E.g Creating of 1.000.000 entities with two components: 13 ms.  
+Best ECS C++ implementation **pico_ecs**: 45ms  
+See: [C++ ECS Benchmarks - create-entities](https://github.com/abeimler/ecs_benchmark?tab=readme-ov-file#create-entities)
+
+
+- Uses array buffers and cache query instances -> no memory allocations after buffers are large enough.
 - High memory locality by storing components in continuous memory.
 - Optimized for high L1 cache line hit rate.
 - Best benchmark results at: [**Ecs.CSharp.Benchmark - GitHub**](https://github.com/Doraku/Ecs.CSharp.Benchmark).
