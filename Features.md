@@ -5,7 +5,7 @@ Friflo.Engine.ECS enables you integration in any C# based Game Engine and any .N
 
 - **Unity** - ![new](images/new.svg) - Integration as nuget package. Tested 2022.3.20f1 (Mono & AOT/IL2CPP).  
     Use [NuGetForUnity](https://github.com/GlitchEnzo/NuGetForUnity) to install nuget package **Friflo.Engine.ECS**. 1.23.0 or higher.
-    Usage in [Unity script example](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-%E2%80%90-General#unity-update-script).
+    Usage in [Unity script example](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#unity-update-script).
 - **.NET** - Supported target frameworks: **.NET Standard 2.1 .NET 5 .NET 6 .NET 7 .NET 8**. Supports **WASM / WebAssembly**.  
     Integration into a .NET project as nuget package see [nuget ⋅ Friflo.Engine.ECS](https://www.nuget.org/packages/Friflo.Engine.ECS/).  
 - **Godot** - Integration as nuget package. Tested with Godot 4.1.1.
