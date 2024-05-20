@@ -15,14 +15,19 @@ Build options:
 ## Assembly (dll)
 - The library is using only *verifiably safe code*. `<AllowUnsafeBlocks>false</AllowUnsafeBlocks>`.  
   See [Unsafe code](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/unsafe-code).
-  Unsafe code may cause memory corruption and introduces security and stability risks.  
-  Typical random behavior with unsafe code:
+  Unsafe code may cause memory corruption and introduces security and stability risks.
+
+  Typical random behavior using **unsafe code**:
   - Expected behavior.
   - An `AccessViolationException`. Best case. The stacktrace may show the root cause.  
   - An `Exception` which is unrelated to the root cause.
   - A [Segmentation fault](https://en.wikipedia.org/wiki/Segmentation_fault).
   - Nothing happens - no exception. Worst case.
   - Exploit execution of malicious code. Even worse. 😁
+
+  Behavior of **safe code**:
+  - Expected behavior.
+  - An `Exception` showing the root cause of a bug.
 
 - Pure C# implementation - no C/C++ bindings slowing down runtime / development performance.
 
