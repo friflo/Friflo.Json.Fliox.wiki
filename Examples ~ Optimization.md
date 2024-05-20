@@ -6,6 +6,9 @@ Performance optimizations are achieved by SIMD, multi threading / parallelizatio
 
 ## Enumerate Query Chunks
 
+**Optimization**: Replace a `query.ForEachEntity(( ... ) => lambda)` by two `foreach` loops.  
+This approach avoids the more expensive lambda calls.
+
 Also as described in the intro enumeration of a query result is fundamental for an ECS.  
 Components are returned as [Chunk](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/Chunk_T_.md)'s and are suitable for
 [Vectorization - SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data).
@@ -32,6 +35,8 @@ public static void EnumerateQueryChunks()
 
 
 ## Parallel Query Job
+
+**Optimization**: Execute a `query` on multiple CPU cores in parallel.
 
 To minimize execution time for large queries a [QueryJob](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/QueryJob.md) can be used.  
 It provides the same functionality as the **foreach** loop in example above but runs on multiple cores in parallel. E.g.
@@ -70,6 +75,9 @@ After `RunParallel()` returns these changes can be applied to the `EntityStore` 
 
 
 ## Query Vectorization - SIMD
+
+**Optimization**: Utilize SIMD of your CPU to execute a `query`.  
+SIMD architectures: SSE, AVX, AVX2, AVX-512, AdvSIMD, Neon, ...
 
 The most efficient way to speedup query execution is vectorization.  
 Vectorization is similar to loop unrolling - aka loop unwinding - but with hardware support.  
