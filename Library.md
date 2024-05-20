@@ -18,8 +18,9 @@ Build options:
   Unsafe code may cause memory corruption and introduces security and stability risks.  
   Typical random behavior with unsafe code:
   - Expected behavior.
-  - An `AccessViolationException`. Best case. The stacktrace may show the root cause.
-  - An `Exception` which is totally unrelated to the root cause.
+  - An `AccessViolationException`. Best case. The stacktrace may show the root cause.  
+  - An `Exception` which is unrelated to the root cause.
+  - A [Segmentation fault](https://en.wikipedia.org/wiki/Segmentation_fault).
   - Nothing happens - no exception. Worst case.
 
 - Pure C# implementation - no C/C++ bindings slowing down runtime / development performance.
