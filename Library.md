@@ -22,6 +22,7 @@ Build options:
   - An `Exception` which is unrelated to the root cause.
   - A [Segmentation fault](https://en.wikipedia.org/wiki/Segmentation_fault).
   - Nothing happens - no exception. Worst case.
+  - Exploit execution of malicious code. Even worse. 😁
 
 - Pure C# implementation - no C/C++ bindings slowing down runtime / development performance.
 
