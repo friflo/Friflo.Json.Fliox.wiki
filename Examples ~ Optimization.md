@@ -120,6 +120,8 @@ public static void QueryVectorization()
 
 ## EventFilter
 
+**Optimization**: Process multiple entity events in a loop instead of individual event handlers.
+
 An alternative to process entity changes - see section
 [Event](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#event) - are `EventFilter`'s.  
 `EventFilter`'s can be used on its own or within a query like in the example below.  
@@ -152,6 +154,8 @@ public static void FilterEntityEvents()
 
 ## Batch - Create Entity
 
+**Optimization**: Minimize structural changes when creating entities.
+
 Creating entities can be optimized if knowing the components and tags required by an entity in advance.  
 This prevent structural changes every time a component or tag is added to an exiting entity.  
 Entities can be created by using `store.Batch()` or an [CreateEntityBatch](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/CreateEntityBatch.md)
@@ -182,6 +186,8 @@ public static void CreateEntityBatch()
 
 ## Batch - Entity
 
+**Optimization**: Minimize structural changes when adding / removing components or tags to / from a **single entity**.
+
 When adding/removing components or tags to/from a single entity it will be moved to a new archetype.  
 This is also called a *structural change* and in comparison to other methods a more costly operation.  
 Every component / tag change will cause a *structural change*.
@@ -207,6 +213,8 @@ public static void EntityBatch()
 
 
 ## EntityBatch - Query
+
+**Optimization**: Minimize structural changes when adding / removing components or tags to / from **multiple entities**.
 
 In cases you need to add/remove components or tags to entities returned by a query use a **bulk operation**.  
 Executing these type of changes are most efficient using a bulk operation.  
@@ -270,6 +278,8 @@ public static void EntityList()
 
 
 ## CommandBuffer
+
+**Optimization**: Required when adding / removing components or tags in a [Parallel Query Job](#parallel-query-job).
 
 A `CommandBuffer` is used to record changes on multiple entities. E.g. `AddComponent()`.  
 These changes are applied to entities when calling `Playback()`.    
