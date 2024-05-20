@@ -88,7 +88,7 @@ public struct MyComponent : IComponent {
 
 public static void AddComponents()
 {
-    var store   = new EntityStore(PidType.UsePidAsId);
+    var store   = new EntityStore();
     var entity  = store.CreateEntity();
     
     // add components
@@ -128,7 +128,7 @@ It enables access to a unique entity without the need to pass an entity by exter
 public static void GetUniqueEntity()
 {
     var store   = new EntityStore();
-    var entity  = store.CreateEntity(new UniqueEntity("Player")); // UniqueEntity is a build-in component
+    store.CreateEntity(new UniqueEntity("Player"));     // UniqueEntity is a build-in component
     
     var player  = store.GetUniqueEntity("Player");
     Console.WriteLine($"entity: {player}");             // > entity: id: 1  [UniqueEntity]
@@ -160,6 +160,49 @@ public static void AddTags()
     var tag1 = entity.Tags.Has<MyTag1>();
     Console.WriteLine($"tag1: {tag1}");                 // > tag1: True
 }
+```
+
+
+## Query entities
+
+As described in the intro queries are a fundamental feature of an ECS.  
+**Friflo.Engine.ECS** support queries by any combination of component types and tags.
+
+See [ArchetypeQuery - API](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/ArchetypeQuery.md)
+for available query filters to reduce the number of entities / components returned by a query.  
+
+`ArchetypeQuery` and all its generic variants returned by `store.Query()` are designed for reuse.  
+So their references can be stored and used when needed to avoid unnecessary allocations.
+
+```csharp
+public static void EntityQueries()
+{
+    var store   = new EntityStore();
+    store.CreateEntity(new EntityName("entity-1"));
+    store.CreateEntity(new EntityName("entity-2"), Tags.Get<MyTag1>());
+    store.CreateEntity(new EntityName("entity-3"), Tags.Get<MyTag1, MyTag2>());
+    
+    // --- query components
+    var queryNames = store.Query<EntityName>();
+    queryNames.ForEachEntity((ref EntityName name, Entity entity) => {
+        // ... 3 matches
+    });
+    
+    // --- query components with tags
+    var queryNamesWithTags  = store.Query<EntityName>().AllTags(Tags.Get<MyTag1, MyTag2>());
+    queryNamesWithTags.ForEachEntity((ref EntityName name, Entity entity) => {
+        // ... 1 match
+    });
+}
+```
+
+Some optional filter snippets used to shrink the result set returned by a query.
+
+```csharp
+    .WithDisabled();                                // query result contains also disabled entities
+    .AllTags(Tags.Get<MyTag1>());                   // query result contains only entities having all given tags
+    .WithoutAnyTags(Tags.Get<MyTag1, MyTag2>());    // entities having any of the given tags are excluded from query result
+    .AllComponents(ComponentTypes.Get<Position>);   // query result contains only entities having all given components
 ```
 
 
@@ -423,9 +466,9 @@ Reading the entities of a JSON file into a store with `ReadIntoStore()`.
 ```csharp
 public static void JsonSerialization()
 {
-    var store = new EntityStore(PidType.UsePidAsId);
-    var entity1 = store.CreateEntity(new EntityName("hello JSON"));
-    var entity2 = store.CreateEntity(new Position(1, 2, 3));
+    var store = new EntityStore();
+    store.CreateEntity(new EntityName("hello JSON"));
+    store.CreateEntity(new Position(1, 2, 3));
 
     // --- Write store entities as JSON array
     var serializer = new EntitySerializer();
@@ -434,7 +477,7 @@ public static void JsonSerialization()
     writeStream.Close();
     
     // --- Read JSON array into new store
-    var targetStore = new EntityStore(PidType.UsePidAsId);
+    var targetStore = new EntityStore();
     serializer.ReadIntoStore(targetStore, new FileStream("entity-store.json", FileMode.Open));
     
     Console.WriteLine($"entities: {targetStore.Count}"); // > entities: 2
@@ -454,50 +497,6 @@ The JSON content of the file `"entity-store.json"` created with `serializer.Writ
         "pos": {"x":1,"y":2,"z":3}
     }
 }]
-```
-
-
-
-## Query entities
-
-As described in the intro queries are a fundamental feature of an ECS.  
-**Friflo.Engine.ECS** support queries by any combination of component types and tags.
-
-See [ArchetypeQuery - API](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/ArchetypeQuery.md)
-for available query filters to reduce the number of entities / components returned by a query.  
-
-`ArchetypeQuery` and all its generic variants returned by `store.Query()` are designed for reuse.  
-So their references can be stored and used when needed to avoid unnecessary allocations.
-
-```csharp
-public static void EntityQueries()
-{
-    var store   = new EntityStore();
-    store.CreateEntity(new EntityName("entity-1"));
-    store.CreateEntity(new EntityName("entity-2"), Tags.Get<MyTag1>());
-    store.CreateEntity(new EntityName("entity-3"), Tags.Get<MyTag1, MyTag2>());
-    
-    // --- query components
-    var queryNames = store.Query<EntityName>();
-    queryNames.ForEachEntity((ref EntityName name, Entity entity) => {
-        // ... 3 matches
-    });
-    
-    // --- query components with tags
-    var queryNamesWithTags  = store.Query<EntityName>().AllTags(Tags.Get<MyTag1, MyTag2>());
-    queryNamesWithTags.ForEachEntity((ref EntityName name, Entity entity) => {
-        // ... 1 match
-    });
-}
-```
-
-Some optional filter snippets used to shrink the result set returned by a query.
-
-```csharp
-    .WithDisabled();                                // query result contains also disabled entities
-    .AllTags(Tags.Get<MyTag1>());                   // query result contains only entities having all given tags
-    .WithoutAnyTags(Tags.Get<MyTag1, MyTag2>());    // entities having any of the given tags are excluded from query result
-    .AllComponents(ComponentTypes.Get<Position>);   // query result contains only entities having all given components
 ```
 
 
