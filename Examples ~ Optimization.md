@@ -120,7 +120,8 @@ public static void QueryVectorization()
 
 ## EventFilter
 
-An alternative to process entity changes - see section [Event](./Examples%20‐%20General.md#event) - are `EventFilter`'s.  
+An alternative to process entity changes - see section
+[Event](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#event) - are `EventFilter`'s.  
 `EventFilter`'s can be used on its own or within a query like in the example below.  
 All events that need to be filtered - like added/removed components/tags - can be added to the `EventFilter`.  
 E.g. `ComponentAdded<Position>()` or `TagAdded<MyTag1>`.  
