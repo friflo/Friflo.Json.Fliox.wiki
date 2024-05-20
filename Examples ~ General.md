@@ -473,21 +473,21 @@ So their references can be stored and used when needed to avoid unnecessary allo
 public static void EntityQueries()
 {
     var store   = new EntityStore();
-    
-    var entity1 = store.CreateEntity(new EntityName("test"), Tags.Get<MyTag1>());
-    var entity2 = store.CreateEntity(Tags.Get<MyTag1>());
-    var entity3 = store.CreateEntity(Tags.Get<MyTag1, MyTag2>());
+    store.CreateEntity(new EntityName("test"), Tags.Get<MyTag1>());
+    store.CreateEntity(Tags.Get<MyTag1>());
+    store.CreateEntity(Tags.Get<MyTag1, MyTag2>());
     
     // --- query components
     var queryNames = store.Query<EntityName>();
-    Console.WriteLine($"EntityName:     {queryNames.Entities}");    // > EntityName:     Entity[1]
+    queryNames.ForEachEntity((ref EntityName name, Entity entity) => {
+        // ...
+    });
     
-    // --- query tags
-    var queryTag  = store.Query().AllTags(Tags.Get<MyTag1>());
-    Console.WriteLine($"MyTag1:         {queryTag.Entities}");      // > MyTag1:         Entity[3]
-    
-    var queryTags = store.Query().AllTags(Tags.Get<MyTag1, MyTag2>());
-    Console.WriteLine($"MyTag1, MyTag2: {queryTags.Entities}");     // > MyTag1, MyTag2: Entity[1]
+    // --- query components with tags
+    var queryNamesWithTags  = store.Query<EntityName>().AllTags(Tags.Get<MyTag1, MyTag2>());
+    queryNamesWithTags.ForEachEntity((ref EntityName name, Entity entity) => {
+        // ...
+    });
 }
 ```
 
@@ -500,32 +500,6 @@ Some optional filter snippets used to shrink the result set returned by a query.
     .AllComponents(ComponentTypes.Get<Position>);   // query result contains only entities having all given components
 ```
 
-
-## Enumerate Query Chunks
-
-Also as described in the intro enumeration of a query result is fundamental for an ECS.  
-Components are returned as [Chunk](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/Chunk_T_.md)'s and are suitable for
-[Vectorization - SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data).
-
-```csharp
-public static void EnumerateQueryChunks()
-{
-    var store   = new EntityStore();
-    for (int n = 0; n < 3; n++) {
-        store.CreateEntity(new MyComponent{ value = n + 42 });
-    }
-    var query = store.Query<MyComponent>();
-    foreach (var (components, entities) in query.Chunks)
-    {
-        foreach (var component in components.Span) {
-            Console.WriteLine($"MyComponent.value: {component.value}");
-            // > MyComponent.value: 42
-            // > MyComponent.value: 43
-            // > MyComponent.value: 44
-        }
-    }
-}
-```
 
 ## Unity update script
 

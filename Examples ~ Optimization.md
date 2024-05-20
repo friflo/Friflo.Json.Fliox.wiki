@@ -1,7 +1,34 @@
 
 Examples in this section are targeting for performance optimization.  
-The same functionality can be realized by using the features described in the examples above.  
+The same functionality can be realized by using the features described in the general examples.  
 Performance optimizations are achieved by SIMD, multi threading / parallelization, batching or bulk operations.
+
+
+## Enumerate Query Chunks
+
+Also as described in the intro enumeration of a query result is fundamental for an ECS.  
+Components are returned as [Chunk](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/Chunk_T_.md)'s and are suitable for
+[Vectorization - SIMD](https://en.wikipedia.org/wiki/Single_instruction,_multiple_data).
+
+```csharp
+public static void EnumerateQueryChunks()
+{
+    var store   = new EntityStore();
+    for (int n = 0; n < 3; n++) {
+        store.CreateEntity(new MyComponent{ value = n + 42 });
+    }
+    var query = store.Query<MyComponent>();
+    foreach (var (components, entities) in query.Chunks)
+    {
+        foreach (var component in components.Span) {
+            Console.WriteLine($"MyComponent.value: {component.value}");
+            // > MyComponent.value: 42
+            // > MyComponent.value: 43
+            // > MyComponent.value: 44
+        }
+    }
+}
+```
 
 
 ## Parallel Query Job
