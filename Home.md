@@ -20,6 +20,9 @@ The GitHub Wiki provide you detailed information about the ECS and illustrate th
 - [**Examples - Optimization**](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-Optimization)  
   Provide you techniques how to improve ECS performance by examples.
 
+- [**Extensions**](https://github.com/friflo/Friflo.Json.Fliox/wiki/Extensions)  
+  Projects extending Friflo.Engine.ECS with additional features.
+
 - [**Features**](https://github.com/friflo/Friflo.Json.Fliox/wiki/Features)  
   Integration possibilities, a complete feature list and performance characteristics 🔥.
 
