@@ -1,10 +1,19 @@
 
 
-Features in this list are also explained in the Examples. Every new version is backward compatible earlier versions.  
+Features in this list are also explained in the GitHub Wiki.  
+- [**Examples - General**](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General)  
+- [**Examples - Optimization**](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-Optimization)  
+
+Every new version is backward compatible to earlier versions.  
 Exceptions are labeled as  **Breaking change** / **Changed behavior**. These changes are made only on rarely used features.
 
-[Release Tags](https://github.com/friflo/Friflo.Json.Fliox/releases)
+Releases on nuget are available at  
+[![nuget](https://img.shields.io/nuget/v/Friflo.Engine.ECS?logo=nuget&logoColor=white)](https://www.nuget.org/packages/Friflo.Engine.ECS)
 
+Detailed information for each release at
+[GitHub - Release Tags](https://github.com/friflo/Friflo.Json.Fliox/releases)
+
+# Releases
 - **1.28.0**    Optimize performance of `Add<>()`, `Set<>()` and `Remove<>()` introduced in **1.26.0**.
 
 - **1.26.0**    ![new](images/new.svg) Features:  
