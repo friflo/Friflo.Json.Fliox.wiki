@@ -22,6 +22,7 @@ Build options:
   - An `AccessViolationException`. Best case. The stacktrace may show the root cause.  
   - An `Exception` which is unrelated to the root cause.
   - A [Segmentation fault](https://en.wikipedia.org/wiki/Segmentation_fault).
+  - native memory: leaks, dangling pointers or wild pointers
   - Nothing happens - no exception. Worst case.
   - Exploit execution of malicious code. Even worse. 😁
 
