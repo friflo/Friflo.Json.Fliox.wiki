@@ -1,7 +1,9 @@
 
+## **Friflo.Engine.ECS** for **Unity**
 
-![Coming soon...](https://img.shields.io/badge/Coming%20soon...-orange?style=for-the-badge)  
-**Friflo.Engine.ECS** extension for **Unity** - with full Editor integration like
+![Coming soon...](https://img.shields.io/badge/Coming%20soon...-orange?style=for-the-badge)
+
+Package extension for Unity - with full Editor integration like
 [Entitas](https://github.com/sschmid/Entitas),
 [Unity DOTS](https://docs.unity3d.com/Packages/com.unity.entities@1.2/manual/index.html),
 [Morpeh](https://github.com/scellecs/morpeh) or
