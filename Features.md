@@ -34,7 +34,7 @@ See: [C++ ECS Benchmarks ⋅ Create Entities](https://github.com/abeimler/ecs_be
 
 - Developer friendly / OOP like API by exposing the [Entity API](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/Entity.md)
   **struct** as the main interface.  
-  Or compare the `Entity` API with other API's at [Engine-comparison.md](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/Engine-comparison.md).  
+  Or compare the `Entity` API with other API's at [Engine-comparison.md](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/docs/Engine-comparison.md).  
   The typical alternative of an ECS implementations is providing a `World` class and using `int` parameters as entity `id`s.
 - Record entity changes on arbitrary threads using [CommandBuffer](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/CommandBuffer.md)'s.
 - Build a **hierarchy of entities** typically used in Games and Game Editors.
