@@ -6,6 +6,8 @@ Performance optimizations are achieved by SIMD, multi threading / parallelizatio
 Optimization examples are part of the unit tests see:
 [Tests/ECS/Examples](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine/Tests/ECS/Examples)
 
+<br/>
+
 
 ## Enumerate Query Chunks
 
@@ -35,6 +37,7 @@ public static void EnumerateQueryChunks()
     }
 }
 ```
+<br/>
 
 
 ## Parallel Query Job
@@ -77,6 +80,15 @@ These changes are adding / removing components, tags or child entities and the c
 
 Note: `CommandBuffer` is **_not_** thread safe. `CommandBuffer.Synced` **_is_** thread safe.  
 After `RunParallel()` returns these changes can be applied to the `EntityStore` by calling `CommandBuffer.Playback()`.
+
+**Recommendation**  
+A parallel query achieves notable performance gains in case using only arithmetic computations like * / + - sin(), cos(), ... in the loop.  
+
+In case of using a `CommandBuffer` and and applying massive entity changes the single threaded version is typically faster.  
+The reason is that entity changes applied to a `CommandBuffer` requires heavy random memory access.  
+If doing this on multiple threads the CPU cores are competing with access to memory heap and CPU caches.
+
+<br/>
 
 
 ## Query Vectorization - SIMD
@@ -121,6 +133,7 @@ public static void QueryVectorization()
     }
 }
 ```
+<br/>
 
 
 ## EventFilter
@@ -155,6 +168,7 @@ public static void FilterEntityEvents()
     // > id: 3  [#MyTag1] - hasEvent: True
 }
 ```
+<br/>
 
 
 ## Batch - Create Entity
@@ -187,6 +201,7 @@ public static void CreateEntityBatch()
     Console.WriteLine(taggedEntities);                  // > Query: [#MyTag1]  Count: 10
 }
 ```
+<br/>
 
 
 ## Batch - Entity
@@ -215,6 +230,7 @@ public static void EntityBatch()
     Console.WriteLine($"entity: {entity}");             // > entity: id: 1  [Position, #MyTag1]
 }
 ```
+<br/>
 
 
 ## EntityBatch - Query
@@ -246,6 +262,8 @@ public static void BulkBatch()
     }
 }
 ```
+<br/>
+
 
 ## EntityBatch - EntityList
 
@@ -280,6 +298,7 @@ public static void EntityList()
     Console.WriteLine(query);                           // > Query: [Position]  Count: 31
 }
 ```
+<br/>
 
 
 ## CommandBuffer

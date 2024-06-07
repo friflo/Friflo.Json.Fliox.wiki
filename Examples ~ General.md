@@ -9,6 +9,7 @@ When testing the examples use a debugger to check entity state changes while ste
 
 Examples showing typical use cases of the [Entity API](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/Entity.md)
 
+<br/>
 
 
 ## EntityStore
@@ -32,6 +33,7 @@ public static void CreateStore()
     var store = new EntityStore();
 }
 ```
+<br/>
 
 
 ## Entity
@@ -73,6 +75,7 @@ public static void DisableEntity()
     Console.WriteLine($"disabled - {disabled}");        // > disabled - Query: []  Count: 1
 }
 ```
+<br/>
 
 
 ## Component
@@ -117,6 +120,7 @@ Result of `entity.DebugJSON`:
     }
 }
 ```
+<br/>
 
 
 ## Unique entity
@@ -135,6 +139,7 @@ public static void GetUniqueEntity()
     Console.WriteLine($"entity: {player}");             // > entity: id: 1  [UniqueEntity]
 }
 ```
+<br/>
 
 
 ## Tag
@@ -162,6 +167,7 @@ public static void AddTags()
     Console.WriteLine($"tag1: {tag1}");                 // > tag1: True
 }
 ```
+<br/>
 
 
 ## Query entities
@@ -205,6 +211,7 @@ Some optional filter snippets used to shrink the result set returned by a query.
     .WithoutAnyTags(Tags.Get<MyTag1, MyTag2>());    // entities having any of the given tags are excluded from query result
     .AllComponents(ComponentTypes.Get<Position>);   // query result contains only entities having all given components
 ```
+<br/>
 
 
 ## Archetype
@@ -384,6 +391,7 @@ public static void AddScript()
     Console.WriteLine($"data: {myScript.data}");        // > data: 123
 }
 ```
+<br/>
 
 
 ## Child entities
@@ -409,6 +417,7 @@ public static void AddChildEntities()
     Console.WriteLine($"child entities: {root.ChildEntities}"); // > child entities: Count: 2
 }
 ```
+<br/>
 
 
 ## Event
@@ -435,6 +444,8 @@ public static void AddEventHandlers()
     entity.AddChild(store.CreateEntity());
 }
 ```
+<br/>
+
 
 ## Signal
 
@@ -454,6 +465,7 @@ public static void AddSignalHandler()
     entity.EmitSignal(new MySignal());
 }
 ```
+<br/>
 
 
 ## JSON Serialization
@@ -499,6 +511,7 @@ The JSON content of the file `"entity-store.json"` created with `serializer.Writ
     }
 }]
 ```
+<br/>
 
 
 ## Unity update script
