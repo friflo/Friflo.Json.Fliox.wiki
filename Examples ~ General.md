@@ -518,6 +518,8 @@ The JSON content of the file `"entity-store.json"` created with `serializer.Writ
 
 **Friflo.Engine.ECS** supports [Native AOT deployment](https://learn.microsoft.com/en-us/dotnet/core/deploying/native-aot).
 
+*Note*: JSON serialization is currently not support by Native AOT.
+
 Using **Friflo.Engine.ECS** does not require a source generator - aka Roslyn Analyzer.  
 A source generator could be used to register component types automatically.
 
