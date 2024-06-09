@@ -13,15 +13,15 @@ Build options:
 
 
 ## Assembly (dll)
-- The library is using only *verifiably safe code*. `<AllowUnsafeBlocks>false</AllowUnsafeBlocks>`.  
-  See [Unsafe code](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/unsafe-code).
-  Unsafe code may cause memory corruption and introduces security and stability risks.
+- This library is using only *verifiably safe code*. `<AllowUnsafeBlocks>false</AllowUnsafeBlocks>`.  
+  No use of [Unsafe code ⋅ Microsoft](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/unsafe-code) -
+  *"Unsafe code may cause memory corruption and introduces security and stability risks"*.
 
   Typical random behavior using **unsafe code**:
   - Expected behavior.
   - An `AccessViolationException`. Best case. The stacktrace may show the root cause.  
   - An `Exception` which is unrelated to the root cause.
-  - A [Segmentation fault](https://en.wikipedia.org/wiki/Segmentation_fault).
+  - A [Segmentation fault ⋅ Wikipedia](https://en.wikipedia.org/wiki/Segmentation_fault).
   - native memory: leaks, dangling pointers or wild pointers
   - Nothing happens - no exception. Worst case.
   - Exploit execution of malicious code. Even worse. 😁
@@ -32,7 +32,7 @@ Build options:
 
 - Pure C# implementation - no C/C++ bindings slowing down runtime / development performance.
 
-- The C# API is [CLS-compliant](https://learn.microsoft.com/en-us/dotnet/api/system.clscompliantattribute?view=net-8.0#remarks).
+- The C# API is [CLS-compliant ⋅ Microsoft](https://learn.microsoft.com/en-us/dotnet/api/system.clscompliantattribute?view=net-8.0#remarks).
 
 - No custom C# preprocessor directives which requires custom builds to enable / disable features.
 
