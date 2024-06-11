@@ -9,6 +9,9 @@ Package extension for Unity - with full Editor integration like
 [Morpeh](https://github.com/scellecs/morpeh) or
 [Arch.Unity](https://github.com/AnnulusGames/Arch.Unity).
 
+
+Check out the [README](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/README.md) for more information.
+
 <span>
   <img src="https://raw.githubusercontent.com/friflo/Friflo.Engine-docs/main/docs/images/ECS Store.png"  width="418" height="477"/>
   <img src="https://raw.githubusercontent.com/friflo/Friflo.Engine-docs/main/docs/images/ECS Entity.png" width="450" height="477"/>
