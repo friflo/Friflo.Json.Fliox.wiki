@@ -14,6 +14,48 @@ Detailed information for each release at
 [GitHub - Release Tags](https://github.com/friflo/Friflo.Json.Fliox/releases)
 
 # Releases
+- **2.0.0**  
+    **New Features**
+    - Introduced Systems, System Groups with command buffers and performance monitoring.
+    Details at [README - Systems](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/README.md#systems)
+    - Added support for Native AOT.
+    Details at [Wiki ⋅ General - Native AOT](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#native-aot).
+    - Enabled sharing a single [QueryFilter](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/QueryFilter.md) instance by multiple queries.
+    Changing a query filter - e.g. adding more constrains - directly changes the result set of all queries using the `queryFilter`.
+    ```cs
+    var query = store.Query<....>(queryFilter);
+    ```
+    - Added [CommandBuffer.Synced](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/CommandBuffer.Synced.md) intended to record entity changes in [parallel query jobs](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-Optimization#parallel-query-job).
+
+    **Performance**
+    - Improved bulk creation of entities by 3x - 4x with [Archetype.CreateEntities(int count)](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/Archetype.CreateEntities(int).md).
+    See performance comparison at [ECS Benchamrks](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/README.md#ecs-benchmarks).
+    - Reduced memory footprint of an entity from 48 bytes to 16 bytes.
+    See column **Allocated** in [ECS Benchamrks](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/README.md#ecs-benchmarks).
+    - Decreased initial component type registration from 80 ms to 23 ms (Mac Mini M2).
+    Note: Component type registration runs only once per process on the first ECS API call.
+
+    **Fixes**
+    - Fixed issue related to JSON serialization. See #45 
+    Before: Component types with unsupported field types caused an exception.
+    Fix: These unsupported field types are now ignored by JSON serializer.
+    - Parallel queries: fixed entities - of type `ChunkEntities` - used as last parameter in a `ArchetypeQuery.ForEach()`. See #50
+    ```cs
+    query.ForEach((..., entities) => { ... });
+    ```
+    Before: `entities` returned always the same set of entities.
+    Fix: `entities` now returns the entities assigned to a thread.
+    - Adding a Signal handler to an entity already having a Signal handler replaced the existing one. See #46
+
+    **Project**
+    - Simplify project structure for **Friflo.Engine.ECS**.
+    Reduced number of files / folders in [Engine](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine) folder from 21 to 7.
+    - Moved documentation and examples from `README.md` to [GitHub ⋅ Wiki](https://github.com/friflo/Friflo.Json.Fliox/wiki) pages.
+
+
+
+
+
 - **1.28.0**    Optimize performance of `Add<>()`, `Set<>()` and `Remove<>()` introduced in **1.26.0**.
 
 - **1.26.0**    ![new](images/new.svg) Features:  
