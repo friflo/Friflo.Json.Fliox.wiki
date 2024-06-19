@@ -50,13 +50,15 @@ Note: Component type registration runs only once per process on the first ECS AP
 - Fixed issue related to JSON serialization. See [Issue #45](https://github.com/friflo/Friflo.Json.Fliox/issues/45)  
 **Before**: Component types with unsupported field types caused an exception.  
 **Fix**: These unsupported field types are now ignored by JSON serializer.
-- Parallel queries: fixed entities - of type `ChunkEntities` - used as last parameter in a `ArchetypeQuery.ForEach()`. See #50
+- Parallel queries: fixed entities - of type `ChunkEntities` - used as last parameter in a `ArchetypeQuery.ForEach()`.  
+  See  [Issue #50](https://github.com/friflo/Friflo.Json.Fliox/issues/50)
 ```cs
 query.ForEach((..., entities) => { ... });
 ```
 Before: `entities` returned always the same set of entities.
 Fix: `entities` now returns the entities assigned to a thread.
-- Adding a Signal handler to an entity already having a Signal handler replaced the existing one. See #46
+- Adding a Signal handler to an entity already having a Signal handler replaced the existing one.  
+  See  [Issue #46](https://github.com/friflo/Friflo.Json.Fliox/issues/46)
 
 **Project**
 - Simplify project structure for **Friflo.Engine.ECS**.
