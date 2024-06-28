@@ -61,7 +61,7 @@ Variables of type `Entity` mimic the behavior of reference types.
 Using an entity method on a deleted entity throws a `NullReferenceException`.  
 To handled this case use `entity.IsNull`.
 
-```
+```csharp
 public static void DeleteEntity()
 {
     var store   = new EntityStore();
