@@ -56,6 +56,22 @@ public static void CreateEntity()
 }
 ```
 
+Entities can be deleted with `DeleteEntity()`.  
+Variables of type `Entity` mimic the behavior of reference types.  
+Using an entity method on a deleted entity throws a `NullReferenceException`.  
+To handled this case use `entity.IsNull`.
+
+```
+public static void DeleteEntity()
+{
+    var store   = new EntityStore();
+    var entity  = store.CreateEntity();
+    entity.DeleteEntity();
+    var isDeleted = entity.IsNull;
+    Console.WriteLine($"deleted: {isDeleted}");         // > deleted: True
+}
+```
+
 Entities can be disabled.  
 Disabled entities are excluded from query results by default.  
 To include disabled entities in a query result use `query.WithDisabled()`.
