@@ -37,6 +37,20 @@ Entity relationships in **flecs** and **BEVY** are modeled as component/entity p
 
 ## Link Component
 
+A link component enables adding a link to another **target** entity.  
+An entity can have only one link component at a time.  
+Link components are added, removed and queried like common components with
+```cs
+    entity.AddComponent(new AttackComponent { target = entity2 });
+    entity.RemoveComponent <AttackComponent>();
+    entity.GetComponent    <AttackComponent>();
+    entity.HasComponent    <AttackComponent>();
+```
+
+The following example illustrate the state changes by small text graphs on the right.  
+Link components are represented by → icon.  
+This example shows the graph changes when adding link components or deleting entities.
+
 ```cs
 struct AttackComponent : ILinkComponent {
     public  Entity  target;
@@ -68,7 +82,22 @@ public static void LinkComponents()
 <br/>
 
 
+
 ## Link Relation
+
+A link relation enables adding multiple links to other **target** entities.  
+There can be only one link relation per **target** entity.  
+Link relations are added, removed and queried with
+```cs
+    entity.AddRelation(new AttackRelation { target = entity1 });
+    entity.AddRelation(new AttackRelation { target = entity2 });
+    entity.RemoveRelation <AttackRelation>(entity1);
+    entity.GetRelations   <AttackRelation>();
+```
+
+The following example illustrate the state changes by small text graphs on the right.  
+Link relations are represented by → icon.  
+This example show the graph changes when adding link relations or deleting entities.
 
 ```cs
 struct AttackRelation : ILinkRelation {
