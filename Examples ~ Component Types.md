@@ -5,15 +5,13 @@ The common component type applicable for most use cases is
 [IComponent](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IComponent.md).  
 See component example in [Wiki ⋅ Examples General](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#component)
 
-For specific use cases there is a set of specific interfaces to implement component types.  
-These uses cases are structured by use case in this wiki page.
-
+For specific use cases there is a set of component interfaces available to implement custom component types.  
 
 | Use case                                      | Component type                            | Description
 | --------------------------------------------- | ----------------------------------------- | --------------------------------------------
 | [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | Entity link: one to one
 |                                               | [Link Relation](#link-relation)           | Entity link: one to many
-| [Relations](#relations)                       | [Relation Component](#relation-component) | Ad multiple components of same type to an entity
+| [Relations](#relations)                       | [Relation Component](#relation-component) | Add multiple components of same type to an entity
 |  [Search](#search)                            | [Indexed Component](#indexed-component)   | Full text search of component field values in O(1)
 
 
