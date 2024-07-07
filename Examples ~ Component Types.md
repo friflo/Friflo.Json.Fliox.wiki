@@ -245,7 +245,7 @@ public static void RelationComponents()
 
 # Search
 
-This ECS enables efficient search of indexed component values.  
+This ECS enables efficient search of indexed component fields.  
 This enables **full-text search** by using `string` as the indexed component type like in the example below.  
 Any type can be used as indexed component type. E.g. int, long, float, Guid, DateTime, enum, ... .  
 A search / query for a specific value executes in O(1).
