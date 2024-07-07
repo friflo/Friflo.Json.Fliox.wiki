@@ -20,12 +20,12 @@ Now you might ask why having specialized component types for entity links.
 You can simply add an `Entity` field to a component type and you are done.  
 This is correct but the specialized component types provide the following benefits.
 
-- The ability to query entities with a link to a specific **target** entity using  
+- The ability to query entities with a link to a specific **target** entity in O(1) using  
   `entity.GetIncomingLinks<...>()`
 
 - Automatically removing links from all entities having a link to a **target** entity that is deleted.
 
-- Query all entities linked by a specific link component / relation using  
+- Gat all entities linked by a specific link component / relation in O(1) using  
   `store.GetAllLinkedEntities<...>()`
 
 
