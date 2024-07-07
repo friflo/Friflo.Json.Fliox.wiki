@@ -295,4 +295,29 @@ public static void IndexedComponents()
 }
 ```
 
+<br/>
+
+
+# Performance
+
+All specialized component types are optimized for performance and low memory footprint.  
+Read and write access to those components are executed without boxing.  
+Each component type requires a single Dictionary and about a dozen arrays independent from the number of stored components.  
+E.g. one, one thousand or one million  components. This make these types as friendly for garbage collection as general components.  
+If the array buffers are large enough, there are no further memory allocations.
+
+**Entity Relationships / Relations**  
+The number of link relations / relations per entity should not exceed 100.  
+The reason is that inserting and removing a relation is executed in O(N).  
+N: number of relations per entity.
+
+**Indexed Components**  
+The number of components having the same key value should not exceed 100.  
+The reason is that inserting and removing a component to / from the index is executed in O(N).  
+N: number of components having the same key value.
+
+
+
+
+
 
