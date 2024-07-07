@@ -8,15 +8,14 @@ See component example in [Wiki ⋅ Examples General](https://github.com/friflo/F
 For specific use cases there is a set of specific interfaces to implement component types.  
 These uses cases are structured by use case in this wiki page.
 
-* [Entity Relationships](#entity-relationships)
-  - [Link Component](#link-component)           entity links: one to one
-  - [Link Relation](#link-relation)             entity links: on to many
 
-* [Relations](#relations)
-  - [Relation Component](#relation-component)   add multiple component of same type to an entity
+| Use case                                      | Component type                            | Description
+| --------------------------------------------- | ----------------------------------------- | --------------------------------------------
+| [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | Entity link: one to one
+|                                               | [Link Relation](#link-relation)           | Entity link: one to many
+| [Relations](#relations)                       | [Relation Component](#relation-component) | Ad multiple components of same type to an entity
+|  [Search](#search)                            | [Indexed Component](#indexed-component)   | Full text search of component field values in O(1)
 
-* [Search](#search)
-  - [Indexed Component](#indexed-component)     full text search of component field values in O(1)
 
 Component types examples using **Friflo.Engine.ECS** are part of the unit tests see:
 [Tests/ECS/Examples](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine/src/Tests/ECS/Examples)
