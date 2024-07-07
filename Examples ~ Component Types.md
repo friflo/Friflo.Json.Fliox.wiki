@@ -1,8 +1,27 @@
 
 **Wiki page - work in progress...**
 
+The common component type applicable for most use cases is
+[IComponent](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IComponent.md).  
+See component example in [Wiki ⋅ Examples General](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#component)
+
+For specific use cases there is a set of specific interfaces to implement component types.  
+These uses cases are structured by use case in this wiki page.
+
+* [Entity Relationships](#entity-relationships)
+  - [Link Component](#link-component)
+  - [Link Relation](#link-relation)
+
+* [Relations](#relations)
+  - [Relation Component](#relation-component)
+
+* [Search](#search)
+  - [Indexed Component](#indexed-component)
+
 Component types examples using **Friflo.Engine.ECS** are part of the unit tests see:
 [Tests/ECS/Examples](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine/src/Tests/ECS/Examples)
+
+<br/>
 
 
 # Entity Relationships
