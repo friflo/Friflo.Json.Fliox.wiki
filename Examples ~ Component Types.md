@@ -51,7 +51,7 @@ This is correct but the specialized component types provide the following benefi
 
 <br/>
 
-**Comparison of entity relationship implementations in other ECS projects.**  
+**Comparison to implementations in other ECS projects.**  
 
 Entity relationships in **flecs** and **BEVY** are modeled as component/entity pairs added to entities.  
 The main differences are:
