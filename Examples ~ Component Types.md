@@ -12,7 +12,7 @@ For specific use cases there is a set of component interfaces available to imple
 | [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | Entity link: one to one
 |                                               | [Link Relation](#link-relation)           | Entity link: one to many
 | [Relations](#relations)                       | [Relation Component](#relation-component) | Add multiple components of same type to an entity
-|  [Search](#search)                            | [Indexed Component](#indexed-component)   | Full text search of component field values in O(1)
+| [Search](#search)                             | [Indexed Component](#indexed-component)   | Full text search of component fields in O(1)
 
 
 Component types examples using **Friflo.Engine.ECS** are part of the unit tests see:
@@ -49,9 +49,31 @@ This is correct but the specialized component types provide the following benefi
 - Get all entities linked by a specific link component / relation in O(1) using  
   `store.GetAllLinkedEntities<...>()`
 
+<br/>
 
-*Comparison to entity relationships in other ECS implementations.*  
-Entity relationships in **flecs** and **BEVY** are modeled as component/entity pairs added to entities.
+**Comparison of entity relationship implementations in other ECS projects.**  
+
+Entity relationships in **flecs** and **BEVY** are modeled as component/entity pairs added to entities.  
+The main differences are:
+
+- In **flecs** links between entities can be created adhoc.  
+  This ECS requires to define a specific component type to create links between entities.  
+  This enables simplified code navigation and a clear overview what types of links are used in a project.
+
+- The API to create and query relations in **flecs** is very compact but not very intuitive - imho.  
+  It is completely different from common component handling.
+  See [flecs ⋅ Relationships](https://github.com/SanderMertens/flecs/blob/master/docs/Relationships.md)
+
+- Adding, removing or updating a link does not cause [archetype fragmentation](https://www.flecs.dev/flecs/md_docs_2Relationships.html#fragmentation).  
+  In **flecs** every relationship between two entities creates an individual archetype only containing a single entity / component.  
+  So each entity relationship allocates ~ 1000 bytes required by the archetype stored in the heap for each link.  
+  The more significant performance penalty is the side effect in queries. Many archetypes need to be iterated if they are query matches.
+
+- Changing an entity link does not cause a structural change.  
+  In **flecs** an new archetype needs to be created and the old archetype gets empty.  
+
+Big shout out to [**fenn**ecs](https://github.com/outfox/fennecs) and [**flecs**](https://github.com/SanderMertens/flecs)
+for the challenge to improve the feature set and performance of this project!
 
 <br/>
 
