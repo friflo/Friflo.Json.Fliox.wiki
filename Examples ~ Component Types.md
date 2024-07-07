@@ -6,6 +6,11 @@
 ## Link Component
 
 ```cs
+struct AttackComponent : ILinkComponent {
+    public  Entity  target;
+    public  Entity  GetIndexedValue() => target;
+}
+
 public static void LinkComponents()
 {
     var store   = new EntityStore();
@@ -34,6 +39,11 @@ public static void LinkComponents()
 ## Link Relation
 
 ```cs
+struct AttackRelation : ILinkRelation {
+    public  Entity  target;
+    public  Entity  GetRelationKey() => target;
+}
+
 public static void LinkRelations()
 {
     var store   = new EntityStore();
@@ -64,7 +74,7 @@ public static void LinkRelations()
 <br/>
 
 
-## Relation Component
+## Relation
 
 <br/>
 
