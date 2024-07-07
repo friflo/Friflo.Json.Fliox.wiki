@@ -159,21 +159,42 @@ public static void LinkRelations()
 
 <br/>
 
+
 # Relations
 
-todo
+A relation component enables adding multiple components of the same type to an entity.
+
+A typical limitation of an archetype-based ECS is that an entity can only contain one component of a certain type.  
+When adding a component of a specific type to an entity already present the component is updated.  
+This is the common behavior implemented by most ECS implementations like **EnTT**, **flecs**, **BEVY**, **fenn**ecs, ... .  
+An alternative approach is allowing undefined behavior like **Arch** resulting in memory corruption, access violation, ... .
+
+A relation in mathematical context describes a connection between elements of two sets.  
+Transferred to this ECS: The first set are **all entities** the second set are all possible **relation keys**.
+
 
 ## Relation Component
 
-[IRelationComponent<>](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IRelationComponent_TKey_.md)
-todo
+A relation component that can be added to an entity multiple times must implement
+[`IRelationComponent<>`](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IRelationComponent_TKey_.md).  
+To distinguish between different relations, a relation type must implement `GetRelationKey()`.
 
+Relations are added, removed and queried with
 ```cs
-struct InventoryItem : IRelationComponent<string>
+    entity.AddRelation(new InventoryItem { name = "Coin" });
+    entity.AddRelation(new InventoryItem { name = "Axe"  });
+    entity.RemoveRelation <InventoryItem>("Coin");
+    entity.GetRelations   <InventoryItem>();
+    entity.GetRelation    <InventoryItem,string>("Coin");
+```
+
+The following example illustrates the state changes of a specific entity regarding its relations.
+```cs
+struct InventoryItem : IRelationComponent<string>   // relation TKey type: string
 {
     public  string  name;
     public  int     count;
-    public  string  GetRelationKey() => name;
+    public  string  GetRelationKey() => name;       // unique relation key
 }
 
 public static void RelationComponents()
@@ -189,7 +210,7 @@ public static void RelationComponents()
     entity.GetRelations  <InventoryItem>();                 // { Coin, Axe }
     
     // Get a specific relation from an entity
-    entity.GetRelation   <InventoryItem,string>("Coin");    // 42
+    entity.GetRelation   <InventoryItem,string>("Coin");    // { name = "Coin", count = 42 }
     
     // Remove a specific relation from an entity
     entity.RemoveRelation<InventoryItem,string>("Axe");
@@ -206,6 +227,7 @@ This ECS enables efficient search of indexed component values.
 This enables **full-text search** by using `string` as the indexed component type like in the example below.  
 Any type can be used as indexed component type. E.g. int, long, float, Guid, DateTime, enum, ... .  
 A search / query for a specific value executes in O(1).
+
 
 ## Indexed Component
 
