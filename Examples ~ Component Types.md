@@ -1,6 +1,38 @@
 
 **Wiki page - work in progress...**
 
+# Entity Relationships
+
+An entity relationship is a *directed* link between two entities.
+
+In this ECS relationships are modeled as components.  
+*Directed* means that a link points from a **source** entity to a **target** entity.  
+The entity to which a link is added is the **source** entity.
+
+There are two interfaces used to define components with entity links:
+
+1. `ILinkComponent` - An entity can have only one link component at a time.
+
+2. `ILinkRelation`  - An entity can have multiple link relations - one per **target** entity.
+
+<br/>
+
+Now you might ask why having specialized component types for entity links.  
+You can simply add an `Entity` field to a component type and you are done.  
+This is correct but the specialized component types provide the following benefits.
+
+- The ability to query entities with a link to a specific **target** entity using  
+  `entity.GetIncomingLinks<...>()`
+
+- Automatically removing links from all entities having a link to a **target** entity that is deleted.
+
+- Query all entities linked by a specific link component / relation using  
+  `store.GetAllLinkedEntities<...>()`
+
+
+*Comparison to entity relationships in other ECS implementations.*  
+Entity relationships in **flecs** and **BEVY** are modeled as component/entity pairs added to entities.
+
 
 
 ## Link Component
