@@ -1,5 +1,5 @@
 
-**Wiki page - work in progress...**
+*Note:* This Wiki page is work in progress...
 
 The common component type applicable for most use cases is
 [IComponent](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IComponent.md).  
