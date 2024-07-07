@@ -65,7 +65,7 @@ The main differences are:
 
 - In **flecs** links between entities can be created adhoc.  
   This ECS requires to define a specific component type to create links between entities.  
-  This enables simplified code navigation and a clear overview what types of links are used in a project.
+  This simplifies code navigation and establish a clear overview what types of links are used in a project.
 
 - The API to create and query relations in **flecs** is very compact but not very intuitive - imho.  
   It is completely different from common component handling.
@@ -77,7 +77,7 @@ The main differences are:
   The more significant performance penalty is the side effect in queries. Many archetypes need to be iterated if they are query matches.
 
 - Changing an entity link does not cause a structural change.  
-  In **flecs** an new archetype needs to be created and the old archetype gets empty.  
+  In **flecs** a new archetype needs to be created and the old archetype gets empty.  
 
 Big shout out to [**fenn**ecs](https://github.com/outfox/fennecs) and [**flecs**](https://github.com/SanderMertens/flecs)
 for the challenge to improve the feature set and performance of this project!
@@ -269,6 +269,8 @@ These operations are executed in O(1) but significant slower than the non indexe
 
 In case the indexed component type implements `IComparable<>` like int, string, DateTime, ... range queries can be executed.  
 A range query returns all entities with a component value in the specified range. See example code.
+
+Methods to query indexed components are at [IndexExtensions](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IndexExtensions.md).
 
 ```cs
 struct Player : IIndexedComponent<string>
