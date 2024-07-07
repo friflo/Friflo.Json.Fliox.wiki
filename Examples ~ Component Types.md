@@ -1,6 +1,10 @@
 
 **Wiki page - work in progress...**
 
+Component types examples using **Friflo.Engine.ECS** are part of the unit tests see:
+[Tests/ECS/Examples](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine/src/Tests/ECS/Examples)
+
+
 # Entity Relationships
 
 An entity relationship is a *directed* link between two entities.
@@ -11,10 +15,11 @@ The entity to which a link is added is the **source** entity.
 
 There are two interfaces used to define components with entity links:
 
-1. `ILinkComponent` - An entity can have only one link component at a time.
+1. [ILinkComponent](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/ILinkComponent.md) -
+   An entity can have only one link component at a time.
 
-2. `ILinkRelation`  - An entity can have multiple link relations - one per **target** entity.
-
+2. [ILinkRelation](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/ILinkRelation.md) -
+   An entity can have multiple link relations - one per **target** entity.
 
 Now you might ask why having specialized component types for entity links.  
 You can simply add an `Entity` field to a component type and you are done.  
@@ -25,7 +30,7 @@ This is correct but the specialized component types provide the following benefi
 
 - Automatically removing links from all entities having a link to a **target** entity that is deleted.
 
-- Gat all entities linked by a specific link component / relation in O(1) using  
+- Get all entities linked by a specific link component / relation in O(1) using  
   `store.GetAllLinkedEntities<...>()`
 
 
@@ -95,6 +100,9 @@ Link relations are added, removed and queried with
     entity.GetRelations   <AttackRelation>();
 ```
 
+Methods to mutate and query link relation are at
+[RelationExtensions](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/RelationExtensions.md).
+
 The following example illustrate the state changes by small text graphs on the right.  
 Link relations are represented by `→` icon.  
 This example show the graph changes when adding link relations or deleting entities.
@@ -135,12 +143,71 @@ public static void LinkRelations()
 
 <br/>
 
+# Relations
 
-# Relation Component
+todo
+
+## Relation Component
+
+[IRelationComponent<>](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IRelationComponent_TKey_.md)
+todo
+
+```cs
+todo
+```
 
 <br/>
 
 
-# Indexed Component
+# Search
+
+This ECS enables efficient search of indexed component values.  
+This enables **full-text search** by using `string` as the indexed component type like in the example below.  
+Any type can be used as indexed component type. E.g. int, long, float, Guid, DateTime, enum, ... .  
+A search / query for a specific value executes in O(1).
+
+## Indexed Component
+
+An [IIndexedComponent<>](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IIndexedComponent_TValue_.md)
+provide the same functionality and behavior as normal components implementing `IComponent`.  
+Indexing is implement using an [inverted index ⋅ Wikipedia](https://en.wikipedia.org/wiki/Inverted_index).  
+Adding, removing or updating an indexed component updates the index.  
+These operations are executed in O(1) but significant slower than the non indexed counterparts ~10x.  
+*Performance:* Indexing 1000 different component values ~60 μs.
+
+In case the indexed component type implements `IComparable<>` like int, string, DateTime, ... range queries can be executed.  
+A range query returns all entities with a component value in the specified range. See example code.
+
+```cs
+struct Player : IIndexedComponent<string>
+{
+    public  string  name;
+    public  string  GetIndexedValue() => name;
+}
+
+public static void IndexedComponents()
+{
+    var store   = new EntityStore();
+    for (int n = 0; n < 1000; n++) {
+        var entity = store.CreateEntity();
+        entity.AddComponent(new Player { name = $"Player-{n,0:000}"});
+    }
+    // get all entities where Player.name == "Player-001". O(1)
+    var lookup = store.GetEntitiesWithComponentValue<Player,string>("Player-001");
+    Console.WriteLine($"lookup: {lookup.Count}");                           // > lookup: 1
+    
+    // return same result as lookup using a Query(). O(1)
+    var query      = store.Query().HasValue    <Player,string>("Player-001");
+    Console.WriteLine($"query: {query.Count}");                             // > query: 1
+    
+    // return all entities with a Player.name in the given range. O(N ⋅ log N) - N: all unique player names
+    var rangeQuery = store.Query().ValueInRange<Player,string>("Player-000", "Player-099");
+    Console.WriteLine($"range query: {rangeQuery.Count}");                  // > range query: 100
+    
+    // get all unique Player.name's. O(1)
+    var allNames = store.GetAllIndexedComponentValues<Player,string>();
+    Console.WriteLine($"all names: {allNames.Count}");                      // > all names: 1000
+}
+```
 
 
