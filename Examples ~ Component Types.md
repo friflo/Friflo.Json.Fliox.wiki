@@ -5,14 +5,14 @@ The common component type applicable for most use cases is
 [IComponent](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IComponent.md).  
 See component example in [Wiki ⋅ Examples General](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-General#component)
 
-For specific use cases there is a set of component interfaces available to implement custom component types.  
+For specific use cases there is a set of component interfaces providing additional features.  
 
-| Use case                                      | Component type                            | Description
+| Use case                                      | Component interface type                  | Description
 | --------------------------------------------- | ----------------------------------------- | --------------------------------------------
-| [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | Entity link: one to one
-|                                               | [Link Relation](#link-relation)           | Entity link: one to many
-| [Relations](#relations)                       | [Relation Component](#relation-component) | Add multiple components of same type to an entity
-| [Search](#search)                             | [Indexed Component](#indexed-component)   | Full text search of component fields in O(1)
+| [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | Use to add entity links: one to one
+|                                               | [Link Relation](#link-relation)           | Use to add entity links: one to many
+| [Relations](#relations)                       | [Relation Component](#relation-component) | Add multiple components of the same type to an entity
+| [Search](#search)                             | [Indexed Component](#indexed-component)   | Full text search of component fields executed in O(1)
 
 
 Component types examples using **Friflo.Engine.ECS** are part of the unit tests see:
@@ -25,9 +25,16 @@ Component types examples using **Friflo.Engine.ECS** are part of the unit tests 
 
 An entity relationship is a *directed* link between two entities.
 
+Typical use case for entity relationships in a game are:
+- Attack systems
+- Path finding / Route tracing
+- Model social networks. E.g friendship, alliances or rivalries
+- Inventory Systems
+- Build any type of a [directed graph](https://en.wikipedia.org/wiki/Directed_graph).
+
 In this ECS relationships are modeled as components.  
-*Directed* means that a link points from a **source** entity to a **target** entity.  
-The entity to which a link is added is the **source** entity.
+*Directed link* means that a link points from a **source** entity to a **target** entity.  
+The entity containing a link component / relation is the **source** entity.
 
 There are two interfaces used to define components with entity links:
 
@@ -39,7 +46,7 @@ There are two interfaces used to define components with entity links:
 
 Now you might ask why having specialized component types for entity links.  
 You can simply add an `Entity` field to a component type and you are done.  
-This is correct but the specialized component types provide the following benefits.
+This is absolutely correct but the specialized types provide the following benefits.
 
 - The ability to query entities with a link to a specific **target** entity in O(1) using  
   `entity.GetIncomingLinks<...>()`
