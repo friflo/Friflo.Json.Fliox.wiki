@@ -49,7 +49,7 @@ Link components are added, removed and queried like common components with
 
 The following example illustrate the state changes by small text graphs on the right.  
 Link components are represented by → icon.  
-This example shows the graph changes when adding link components or deleting entities.
+This example show the graph changes when adding link components or deleting entities.
 
 ```cs
 struct AttackComponent : ILinkComponent {
