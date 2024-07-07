@@ -48,7 +48,7 @@ Link components are added, removed and queried like common components with
 ```
 
 The following example illustrate the state changes by small text graphs on the right.  
-Link components are represented by → icon.  
+Link components are represented by `→` icon.  
 This example show the graph changes when adding link components or deleting entities.
 
 ```cs
@@ -96,7 +96,7 @@ Link relations are added, removed and queried with
 ```
 
 The following example illustrate the state changes by small text graphs on the right.  
-Link relations are represented by → icon.  
+Link relations are represented by `→` icon.  
 This example show the graph changes when adding link relations or deleting entities.
 
 ```cs
