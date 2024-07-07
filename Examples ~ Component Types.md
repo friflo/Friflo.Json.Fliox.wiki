@@ -169,7 +169,32 @@ todo
 todo
 
 ```cs
-todo
+struct InventoryItem : IRelationComponent<string>
+{
+    public  string  name;
+    public  int     count;
+    public  string  GetRelationKey() => name;
+}
+
+public static void RelationComponents()
+{
+    var store   = new EntityStore();
+    var entity  = store.CreateEntity();
+    
+    // add multiple relations of the same component type
+    entity.AddRelation(new InventoryItem { name = "Coin",   count = 42 });
+    entity.AddRelation(new InventoryItem { name = "Axe",    count =  3 });
+    
+    // Get all relations added to an entity
+    entity.GetRelations  <InventoryItem>();                 // { Coin, Axe }
+    
+    // Get a specific relation from an entity
+    entity.GetRelation   <InventoryItem,string>("Coin");    // 42
+    
+    // Remove a specific relation from an entity
+    entity.RemoveRelation<InventoryItem,string>("Axe");
+    entity.GetRelations  <InventoryItem>();                 // { Coin }
+}
 ```
 
 <br/>
