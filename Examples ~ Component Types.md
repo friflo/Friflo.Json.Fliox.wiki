@@ -15,7 +15,6 @@ There are two interfaces used to define components with entity links:
 
 2. `ILinkRelation`  - An entity can have multiple link relations - one per **target** entity.
 
-<br/>
 
 Now you might ask why having specialized component types for entity links.  
 You can simply add an `Entity` field to a component type and you are done.  
@@ -33,6 +32,7 @@ This is correct but the specialized component types provide the following benefi
 *Comparison to entity relationships in other ECS implementations.*  
 Entity relationships in **flecs** and **BEVY** are modeled as component/entity pairs added to entities.
 
+<br/>
 
 
 ## Link Component
@@ -132,6 +132,7 @@ public static void LinkRelations()
     entity3.GetIncomingLinks<AttackRelation>();                     // { }
 }
 ```
+
 <br/>
 
 
