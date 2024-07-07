@@ -106,11 +106,11 @@ public static void LinkRelations()
 <br/>
 
 
-## Relation
+# Relation Component
 
 <br/>
 
 
-## Indexed Component
+# Indexed Component
 
 
