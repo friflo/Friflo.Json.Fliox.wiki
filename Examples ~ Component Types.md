@@ -56,7 +56,13 @@ This is absolutely correct but the specialized types provide the following benef
 - Get all entities linked by a specific link component / relation in O(1) using  
   `store.GetAllLinkedEntities<...>()`
 
+- Show and navigate all incoming entity links in a debugger
+
 <br/>
+
+<img src="images/entity-debugger-incoming-links.png" width="600" height="290"></img>  
+*Screenshot:* Show and navigate all incoming entity links in a debugger at `Info.IncomingLinks`
+
 
 **Comparison to implementations in other ECS projects.**  
 
