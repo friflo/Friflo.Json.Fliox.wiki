@@ -330,6 +330,24 @@ The number of link relations / relations per entity should not exceed 100.
 The reason is that inserting and removing a relation is executed in O(N).  
 N: number of relations per entity.
 
+*Benchmark*: Adding the relation component below to 1.000.000 entities
+```cs
+internal struct IntRelation : IRelationComponent<int> {
+    public          int     value;
+    public          int     GetRelationKey()    => value;
+}
+```
+| relations per entity |        duration ms |
+| --------------------:| ------------------:|
+|                    1 |                129 |
+|                    2 |                221 |
+|                    4 |                243 |
+|                    8 |                536 |
+|                   16 |               1057 |
+|                   32 |               2509 |
+|                   64 |               6700 |
+|                  128 |              20319 |
+
 **Indexed Components**  
 The number of components having the same key value should not exceed 100.  
 The reason is that inserting and removing a component to / from the index is executed in O(N).  
