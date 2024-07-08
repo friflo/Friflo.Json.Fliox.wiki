@@ -217,11 +217,11 @@ Any type can be used as relation key type. E.g. enum, string, int, long, Guid, D
 
 Relations are added, removed and queried with
 ```cs
-    entity.AddRelation(new InventoryItem { name = "Coin" });
-    entity.AddRelation(new InventoryItem { name = "Axe"  });
-    entity.RemoveRelation <InventoryItem>("Coin");
+    entity.AddRelation(new InventoryItem { name = ItemType.Coin });
+    entity.AddRelation(new InventoryItem { name = ItemType.Axe  });
+    entity.RemoveRelation <InventoryItem,ItemType>(ItemType.Coin);
     entity.GetRelations   <InventoryItem>();
-    entity.GetRelation    <InventoryItem,string>("Coin");
+    entity.GetRelation    <InventoryItem,ItemType>(ItemType.Axe);
 ```
 
 The following example illustrates the state changes of a specific entity regarding its relations.  
