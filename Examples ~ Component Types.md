@@ -348,8 +348,36 @@ internal struct IntRelation : IRelationComponent<int> {
 |                   64 |               6700 |
 |                  128 |              20319 |
 
+<br/>
+
 **Indexed Components**  
 The number of components having the same key value should not exceed 100.  
 The reason is that inserting and removing a component to / from the index is executed in O(N).  
-N: number of components having the same key value.
+N: number of components having the same key value (duplicates).
+
+*Benchmark*: Adding 1.000.000 indexed int components. Each to an individual entity.
+```cs
+public struct IndexedInt : IIndexedComponent<int> {
+    public          int         value;
+    public          int         GetIndexedValue()   => value;
+
+```
+|   duplicate values |        duration ms |
+| ------------------:| ------------------:|
+|                  1 |                359 |
+|                  2 |                221 |
+|                  4 |                107 |
+|                  8 |                149 |
+|                 16 |                108 |
+|                 32 |                121 |
+|                 64 |                191 |
+|                128 |                110 |
+|                256 |                132 |
+|                512 |                141 |
+|               1024 |                142 |
+|               2048 |                205 |
+|               4096 |                271 |
+|               8192 |                430 |
+|              16384 |                908 |
+|              32768 |               1614 |
 
