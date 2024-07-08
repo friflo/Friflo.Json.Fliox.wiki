@@ -330,7 +330,8 @@ The number of link relations / relations per entity should not exceed 100.
 The reason is that inserting and removing a relation is executed in O(N).  
 N: number of relations per entity.
 
-*Benchmark*: Adding the relation component below to 1.000.000 entities
+*Benchmark* [see Tests](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/src/Tests/ECS/Relations/Test_Relations_Query.cs)  
+Add 1.000.000 int relation components. Type:
 ```cs
 internal struct IntRelation : IRelationComponent<int> {
     public          int     value;
@@ -358,12 +359,13 @@ The number of components having the same key value should not exceed 100.
 The reason is that inserting and removing a component to / from the index is executed in O(N).  
 N: number of components having the same key value (duplicates).
 
-*Benchmark*: Adding 1.000.000 indexed int components. Each to an individual entity.
+*Benchmark* [see Tests](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/src/Tests/ECS/Index/Test_Index.cs)  
+Add 1.000.000 indexed int components. Each to an individual entity. Type:
 ```cs
 public struct IndexedInt : IIndexedComponent<int> {
     public          int         value;
     public          int         GetIndexedValue()   => value;
-
+}
 ```
 |   duplicate values |        duration ms |
 | ------------------:| ------------------:|
