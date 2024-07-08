@@ -30,7 +30,8 @@ Typical use case for entity relationships in a game are:
 - Path finding / Route tracing
 - Model social networks. E.g friendship, alliances or rivalries
 - Inventory Systems
-- Build any type of a [directed graph](https://en.wikipedia.org/wiki/Directed_graph).
+- Build any type of a [directed graph](https://en.wikipedia.org/wiki/Directed_graph)
+  using entities as *nodes* and links or relations as *edges*.
 
 In this ECS relationships are modeled as components.  
 *Directed link* means that a link points from a **source** entity to a **target** entity.  
