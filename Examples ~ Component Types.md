@@ -201,12 +201,12 @@ An alternative approach is allowing undefined behavior like **Arch** resulting i
 A relation in mathematical context describes a connection between elements of two sets.  
 Transferred to this ECS: The first set are **all entities** the second set are all possible **relation keys**.
 
-
 ## Relation Component
 
 A relation component that can be added to an entity multiple times must implement
 [`IRelationComponent<>`](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IRelationComponent_TKey_.md).  
-To distinguish between different relations, a relation type must implement `GetRelationKey()`.
+To distinguish between different relations, a relation type must implement `GetRelationKey()`.  
+Any type can be used as relation key type. E.g. enum, string, int, long, Guid, DateTime, ... .
 
 Relations are added, removed and queried with
 ```cs
@@ -217,13 +217,19 @@ Relations are added, removed and queried with
     entity.GetRelation    <InventoryItem,string>("Coin");
 ```
 
-The following example illustrates the state changes of a specific entity regarding its relations.
+The following example illustrates the state changes of a specific entity regarding its relations.  
+It uses an `enum` as relation key type.
+
 ```cs
-struct InventoryItem : IRelationComponent<string>   // relation TKey type: string
-{
-    public  string  name;
-    public  int     count;
-    public  string  GetRelationKey() => name;       // unique relation key
+enum ItemType {
+    Coin    = 1,
+    Axe     = 2,
+}
+
+struct InventoryItem : IRelationComponent<ItemType> {   // relation key type: ItemType
+    public  ItemType    type;
+    public  int         count;
+    public  ItemType    GetRelationKey() => type;       // unique relation key
 }
 
 public static void RelationComponents()
@@ -232,18 +238,18 @@ public static void RelationComponents()
     var entity  = store.CreateEntity();
     
     // add multiple relations of the same component type
-    entity.AddRelation(new InventoryItem { name = "Coin",   count = 42 });
-    entity.AddRelation(new InventoryItem { name = "Axe",    count =  3 });
+    entity.AddRelation(new InventoryItem { type = ItemType.Coin, count = 42 });
+    entity.AddRelation(new InventoryItem { type = ItemType.Axe,  count =  3 });
     
     // Get all relations added to an entity
-    entity.GetRelations  <InventoryItem>();                 // { Coin, Axe }
+    entity.GetRelations  <InventoryItem>();                         // { Coin, Axe }
     
     // Get a specific relation from an entity
-    entity.GetRelation   <InventoryItem,string>("Coin");    // { name = "Coin", count = 42 }
+    entity.GetRelation   <InventoryItem,ItemType>(ItemType.Coin);   // { name = Coin, count = 42 }
     
     // Remove a specific relation from an entity
-    entity.RemoveRelation<InventoryItem,string>("Axe");
-    entity.GetRelations  <InventoryItem>();                 // { Coin }
+    entity.RemoveRelation<InventoryItem,ItemType>(ItemType.Axe);
+    entity.GetRelations  <InventoryItem>();                         // { Coin }
 }
 ```
 
@@ -273,10 +279,10 @@ A range query returns all entities with a component value in the specified range
 Methods to query indexed components are at [IndexExtensions](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/IndexExtensions.md).
 
 ```cs
-struct Player : IIndexedComponent<string>
+struct Player : IIndexedComponent<string>       // indexed field type: string
 {
     public  string  name;
-    public  string  GetIndexedValue() => name;
+    public  string  GetIndexedValue() => name;  // indexed field
 }
 
 public static void IndexedComponents()
@@ -324,9 +330,4 @@ N: number of relations per entity.
 The number of components having the same key value should not exceed 100.  
 The reason is that inserting and removing a component to / from the index is executed in O(N).  
 N: number of components having the same key value.
-
-
-
-
-
 
