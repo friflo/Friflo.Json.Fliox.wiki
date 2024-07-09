@@ -51,12 +51,12 @@ This is absolutely correct but the specialized types provide the following featu
 
 **Features of entity links**
 
-- The ability to query entities with a link to a specific **target** entity in O(1) using  
+- Get the entities including links with a reference to a specific **target** entity in O(1) using  
   `target.GetIncomingLinks<...>()`
 
 - Automatically removing links from all entities having a link to a **target** entity that is deleted.
 
-- Get all entities linked by a specific link component / relation in O(1) using  
+- Get all entities in an EntityStore linked by a specific link type in O(1) using  
   `store.GetAllLinkedEntities<...>()`
 
 - Add multiple links to a single entity using [Link Relations](#link-relation).
