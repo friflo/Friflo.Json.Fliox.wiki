@@ -99,8 +99,8 @@ An entity can have only one link component at a time.
 Link components are added, removed and queried like common components with
 ```cs
     entity.AddComponent(new AttackComponent { target = entity2 });
-    entity.RemoveComponent <AttackComponent>();
     entity.GetComponent    <AttackComponent>();
+    entity.RemoveComponent <AttackComponent>();
     entity.HasComponent    <AttackComponent>();
 ```
 
@@ -150,6 +150,7 @@ Link relations are added, removed and queried with
     entity.AddRelation(new AttackRelation { target = entity2 });
     entity.RemoveRelation <AttackRelation>(entity1);
     entity.GetRelations   <AttackRelation>();
+    entity.GetRelation    <AttackRelation,Entity>(entity2);
 ```
 
 Methods to mutate and query link relation are at
@@ -217,8 +218,8 @@ Any type can be used as relation key type. E.g. enum, string, int, long, Guid, D
 
 Relations are added, removed and queried with
 ```cs
-    entity.AddRelation(new InventoryItem { name = ItemType.Coin });
-    entity.AddRelation(new InventoryItem { name = ItemType.Axe  });
+    entity.AddRelation(new InventoryItem { type = ItemType.Coin });
+    entity.AddRelation(new InventoryItem { type = ItemType.Axe  });
     entity.RemoveRelation <InventoryItem,ItemType>(ItemType.Coin);
     entity.GetRelations   <InventoryItem>();
     entity.GetRelation    <InventoryItem,ItemType>(ItemType.Axe);
@@ -252,7 +253,7 @@ public static void RelationComponents()
     entity.GetRelations  <InventoryItem>();                         // { Coin, Axe }
     
     // Get a specific relation from an entity
-    entity.GetRelation   <InventoryItem,ItemType>(ItemType.Coin);   // { name = Coin, count = 42 }
+    entity.GetRelation   <InventoryItem,ItemType>(ItemType.Coin);   // { type = Coin, count = 42 }
     
     // Remove a specific relation from an entity
     entity.RemoveRelation<InventoryItem,ItemType>(ItemType.Axe);
