@@ -361,7 +361,7 @@ internal struct IntRelation : IRelationComponent<int> {
 |               8192 |               5945 |                123 |
 
 
-## Benchmark - Indexed Components
+## Benchmark - Indexing
 
 The number of components having the same key value should not exceed 100.  
 The reason is that inserting and removing a component to / from the index is executed in O(N).  
