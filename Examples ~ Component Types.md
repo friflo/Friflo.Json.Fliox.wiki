@@ -150,8 +150,8 @@ Link relations are added, removed and queried with
     entity.AddRelation(new AttackRelation { target = entity1 });
     entity.AddRelation(new AttackRelation { target = entity2 });
     entity.RemoveRelation <AttackRelation>(entity1);
-    entity.GetRelations   <AttackRelation>();
-    entity.GetRelation    <AttackRelation,Entity>(entity2);
+    entity.GetRelations   <AttackRelation>();               // O(1)
+    entity.GetRelation    <AttackRelation,Entity>(entity2); // O(1)
 ```
 
 Methods to mutate and query link relation are at
@@ -224,8 +224,8 @@ Relations are added, removed and queried with
     entity.AddRelation(new InventoryItem { type = ItemType.Coin });
     entity.AddRelation(new InventoryItem { type = ItemType.Axe  });
     entity.RemoveRelation <InventoryItem,ItemType>(ItemType.Coin);
-    entity.GetRelations   <InventoryItem>();
-    entity.GetRelation    <InventoryItem,ItemType>(ItemType.Axe);
+    entity.GetRelations   <InventoryItem>();                        // O(1)
+    entity.GetRelation    <InventoryItem,ItemType>(ItemType.Axe);   // O(1)
 ```
 
 The following example illustrates the state changes of a specific entity regarding its relations.  
