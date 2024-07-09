@@ -55,8 +55,8 @@ This is absolutely correct but the specialized types provide the following featu
 
 - Get link relations of an entity with `entity.GetRelations<AttackRelation>()` in O(1).
 
-- Get entities including outgoing links with a reference to a specific **target** entity with  
-  `target.GetIncomingLinks<AttackComponent>()` in O(1).
+- Get entities including outgoing links referencing a specific **target** entity with  
+  `target.GetIncomingLinks<AttackComponent>()` in O(1).  This make links **bidirectional**.
 
 - Automatically removing links from all entities having a link to a **target** entity that is deleted.
 
