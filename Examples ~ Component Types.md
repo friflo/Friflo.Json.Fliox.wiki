@@ -145,7 +145,7 @@ public static void LinkComponents()
 
 ## Link Relation
 
-A link relation enables adding multiple links to other **target** entities.  
+A link relation enables adding multiple links to a single entity referencing other **target** entities.  
 There can be only one link relation per **target** entity.  
 Link relations are added, removed and queried with
 ```cs
