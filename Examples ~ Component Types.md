@@ -9,8 +9,8 @@ For specific use cases there is a set of component interfaces providing addition
 
 | Use case                                      | Component interface type                  | Description
 | --------------------------------------------- | ----------------------------------------- | --------------------------------------------
-| [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | Used to add entity links: one to one
-|                                               | [Link Relation](#link-relation)           | Used to add entity links: one to many
+| [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | A single link on an entity referencing another entity
+|                                               | [Link Relation](#link-relation)           | Multiple links on an entity referencing other entities
 | [Relations](#relations)                       | [Relation Component](#relation-component) | Add multiple components of the same type to an entity
 | [Search](#search)                             | [Indexed Component](#indexed-component)   | Full text search of component fields executed in O(1)
 
