@@ -12,7 +12,7 @@ For specific use cases there is a set of component interfaces providing addition
 | [Entity Relationships](#entity-relationships) | [Link Component](#link-component)         | A single link on an entity referencing another entity.
 |                                               | [Link Relation](#link-relation)           | Multiple links on an entity referencing other entities.
 | [Relations](#relations)                       | [Relation Component](#relation-component) | Add multiple components of the same type to an entity.
-| [Search & Range queries](#search)             | [Indexed Component](#indexed-component)   | Full text search of component fields executed in O(1).<br/>Range queries on fields having a sort order. 
+| [Search & Range queries](#search)             | [Indexed Component](#indexed-component)   | Full text search of component fields executed in O(1).<br/>Range queries on component fields having a sort order.
 
 
 Component types examples using **Friflo.Engine.ECS** are part of the unit tests see:
