@@ -57,6 +57,8 @@ This is absolutely correct but the specialized types provide the following benef
 - Get all entities linked by a specific link component / relation in O(1) using  
   `store.GetAllLinkedEntities<...>()`
 
+- Add multiple links to a single entity using [Link Relations](#link-relation).
+
 - Show and navigate all incoming entity links in a debugger
 
 <br/>
