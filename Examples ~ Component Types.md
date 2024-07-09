@@ -47,10 +47,12 @@ There are two interfaces used to define components with entity links:
 
 Now you might ask why having specialized component types for entity links.  
 You can simply add an `Entity` field to a component type and you are done.  
-This is absolutely correct but the specialized types provide the following benefits.
+This is absolutely correct but the specialized types provide the following features.
+
+**Features of entity links**
 
 - The ability to query entities with a link to a specific **target** entity in O(1) using  
-  `entity.GetIncomingLinks<...>()`
+  `target.GetIncomingLinks<...>()`
 
 - Automatically removing links from all entities having a link to a **target** entity that is deleted.
 
