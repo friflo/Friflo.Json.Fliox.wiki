@@ -288,6 +288,8 @@ Adding, removing or updating an indexed component updates the index.
 These operations are executed in O(1) but significant slower than the non indexed counterparts ~10x.  
 *Performance:* Indexing 1000 different component values ~60 μs.
 
+**Range query**
+
 In case the indexed component type implements `IComparable<>` like int, string, DateTime, ... range queries can be executed.  
 A range query returns all entities with a component value in the specified range. See example code.
 
