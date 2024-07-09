@@ -335,8 +335,9 @@ public static void IndexedComponents()
 
 All specialized component types are optimized for performance and low memory footprint.  
 Read and write access to those components are executed without boxing.  
-Each component type requires a single Dictionary and about a dozen arrays independent from the number of stored components.  
-E.g. one, one thousand or one million  components. This make these types as friendly for garbage collection as general components.  
+Each component type requires a single dictionary and up to a dozen arrays, regardless of the number of components stored.    
+E.g. one, one thousand or one million  components.  
+This make these component types as friendly for garbage collection as general components.  
 If the array buffers are large enough, there are no further memory allocations.
 
 ## Benchmark - Relations
