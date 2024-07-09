@@ -51,13 +51,17 @@ This is absolutely correct but the specialized types provide the following featu
 
 **Features of entity links**
 
-- Get the entities including links with a reference to a specific **target** entity in O(1) using  
-  `target.GetIncomingLinks<...>()`
+- Get link component of an entity with `entity.GetComponent<AttackComponent>();`
+
+- Get link relations of an entity with `entity.GetRelations<AttackRelation>();`
+
+- Get entities including outgoing links with a reference to a specific **target** entity in O(1) with  
+  `target.GetIncomingLinks<AttackComponent>()`
 
 - Automatically removing links from all entities having a link to a **target** entity that is deleted.
 
 - Get all entities in an EntityStore linked by a specific link type in O(1) using  
-  `store.GetAllLinkedEntities<...>()`
+  `store.GetAllLinkedEntities<AttackComponent>()`
 
 - Add multiple links to a single entity using [Link Relations](#link-relation).
 
