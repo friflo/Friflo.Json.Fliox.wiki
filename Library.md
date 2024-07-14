@@ -17,11 +17,13 @@ Build options:
   No use of [Unsafe code ⋅ Microsoft](https://learn.microsoft.com/en-us/dotnet/csharp/language-reference/unsafe-code) -
   *"Unsafe code may cause memory corruption and introduces security and stability risks"*.
 
+  Access violation bugs caused by unsafe code on customer installs provide often no stacktrace when crashing.
+
   Typical random behavior using **unsafe code**:
   - Expected behavior.
-  - An `AccessViolationException`. Best case. The stacktrace may show the root cause.  
+  - An `AccessViolationException` while debugging. Best case. The stacktrace on dev machine may show the root cause.  
+  - A [Segmentation fault ⋅ Wikipedia](https://en.wikipedia.org/wiki/Segmentation_fault) on customer installs without stacktrace.
   - An `Exception` which is unrelated to the root cause.
-  - A [Segmentation fault ⋅ Wikipedia](https://en.wikipedia.org/wiki/Segmentation_fault).
   - native memory: leaks, dangling pointers or wild pointers
   - Nothing happens - no exception. Worst case.
   - Exploit execution of malicious code. Even worse. 😁
