@@ -17,6 +17,9 @@ Detailed information for each release at
 
 # 3.x Releases
 
+## 3.0.0-preview.5
+- Improved performance of `Entity.RemoveChild()` & `Entity.InsertChild()` when remove / insert child entity on tail.
+
 ## 3.0.0-preview.4
 - Added runtime assertions to ensure an entity tree (parent / child relations) never contains cycles.  
   So the tree is always a [DAG - directed acyclic graph](https://en.wikipedia.org/wiki/Tree_(graph_theory)).  
