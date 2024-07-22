@@ -18,7 +18,8 @@ Detailed information for each release at
 # 3.x Releases
 
 ## 3.0.0-preview.4
-- Added runtime assertions to ensure an entity tree (parent / child relations) never contains cycles. So the tree is always a DAG.  
+- Added runtime assertions to ensure an entity tree (parent / child relations) never contains cycles.  
+  So the tree is always a [DAG - directed acyclic graph](https://en.wikipedia.org/wiki/Tree_(graph_theory)).  
   An operation e.g. `AddChild()` which would create a cycle within a tree will throw an exception like:
   ```
   System.InvalidOperationException : operation would cause a cycle: 3 -> 2 -> 1 -> 3
