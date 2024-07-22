@@ -15,6 +15,42 @@ Detailed information for each release at
 
 # Releases
 
+# **3.0.0**
+
+## 3.0.0-preview.4
+- Added runtime assertions to ensure an entity tree (parent / child relations) never contains cycles. So the tree is always a DAG.  
+  An operation e.g. `AddChild()` which would create a cycle within a tree will throw an exception like:
+  ```
+  System.InvalidOperationException : operation would cause a cycle: 3 -> 2 -> 1 -> 3
+  ```
+- Improved performance of `Entity.AddChild()`, `Entity.RemoveChild()` & `Entity.InsertChild()` by 30%
+
+## 3.0.0-preview.3
+- Reduced number of properties displayed for an Entity in the debugger.  
+  Moved properties: Archetype, Parent & Scripts  to Entity.Info
+
+- Improved performance and memory allocations to build a scene tree.  
+  Each parent in a tree has a `TreeNode` component.  
+  reduced `sizeof(TreeNode)` component from 16 to 8 bytes.
+
+  *Before:* Each `TreeNode` has an individual int[] array storing child ids.  
+  *Now:* child ids are stored in a ~ dozen id pool array buffers. Independent from the number of parent or child entities.  
+  If these array buffers grown large enough over time no heap allocations will happen if adding or removing child entities.
+
+## 3.0.0-preview.2
+- For specific use cases there is now a set of specialized component interfaces providing additional features.    
+  *Note:* Newly added features do not affect the behavior or performance of existing features.  
+  See documentation at: [Examples - Component-Types](https://github.com/friflo/Friflo.Json.Fliox/wiki/Examples-~-Component-Types)
+
+  The specialized component types enable entity relationships, relations and full-text search.  
+  Typical use case for entity relationships in games are:
+  - Attack systems
+  - Path finding / Route tracing
+  - Model social networks. E.g friendship, alliances or rivalries
+  - Build any type of a [directed graph](https://en.wikipedia.org/wiki/Directed_graph)
+  using entities as *nodes* and links or relations as *edges*.
+
+
 ## 2.1.0
 Added support for generic component and tags types.
 See [Issue #53](https://github.com/friflo/Friflo.Json.Fliox/issues/53). E.g.
