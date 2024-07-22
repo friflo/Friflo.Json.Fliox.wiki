@@ -15,7 +15,7 @@ Detailed information for each release at
 
 # Releases
 
-# **3.0.0**
+# 3.x Releases
 
 ## 3.0.0-preview.4
 - Added runtime assertions to ensure an entity tree (parent / child relations) never contains cycles. So the tree is always a DAG.  
@@ -51,6 +51,10 @@ Detailed information for each release at
   using entities as *nodes* and links or relations as *edges*.
 
 
+<br/>
+
+# 2.x Releases
+
 ## 2.1.0
 Added support for generic component and tags types.
 See [Issue #53](https://github.com/friflo/Friflo.Json.Fliox/issues/53). E.g.
@@ -60,8 +64,7 @@ public struct GenericComponent<T> : IComponent {
 }
 ```
 
-
-# **2.0.0**
+## 2.0.0
 ![new](images/new.svg) **Features**
 - Introduced Systems, System Groups with command buffers and performance monitoring.  
 Details at [README - Systems](https://github.com/friflo/Friflo.Json.Fliox/blob/main/Engine/README.md#systems)
@@ -101,8 +104,9 @@ Fix: `entities` now returns the entities assigned to a thread.
 Reduced number of files / folders in [Engine](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine) folder from 21 to 7.
 - Moved documentation and examples from `README.md` to [GitHub ⋅ Wiki](https://github.com/friflo/Friflo.Json.Fliox/wiki) pages.
 
+<br/>
 
-
+# 1.x Releases
 
 ## 1.28.0
 Optimize performance of `Add<>()`, `Set<>()` and `Remove<>()` introduced in **1.26.0**.
@@ -155,19 +159,19 @@ Reduced the number of properties shown for an entity in the debugger. See screen
 Add support for parallel (multi threaded) query job execution.
 
 
-## **1.13.0**
+## 1.13.0
 Add support for target framework .NET Standard 2.1 or higher.
 
 
-## **1.12.0**
+## 1.12.0
 Add additional query filters like `WithoutAnyTags()` using an
 [ArchetypeQuery](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/ArchetypeQuery.md).  
 
-## **1.11.0**
+## 1.11.0
 Support to filter entity changes - like adding/removing components/tags - in queries using an
 [EventFilter](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/EventFilter.md).  
 
 
-## **1.10.0**
+## 1.10.0
 Add support for [CommandBuffer](https://github.com/friflo/Friflo.Engine-docs/blob/main/api/CommandBuffer.md)'s.  
 
