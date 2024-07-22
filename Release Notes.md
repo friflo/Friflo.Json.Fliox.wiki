@@ -13,7 +13,7 @@ Releases on nuget are available at
 Detailed information for each release at
 [GitHub - Release Tags](https://github.com/friflo/Friflo.Json.Fliox/releases)
 
-# Releases
+<br/>
 
 # 3.x Releases
 
