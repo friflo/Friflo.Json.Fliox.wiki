@@ -1,4 +1,4 @@
-[![gitbook.io](https://img.shields.io/badge/Wiki-moved%20to%20gitbook.io-8A2BE2)](https://friflo.gitbook.io/friflo.engine.ecs)
+[![gitbook.io](https://img.shields.io/badge/Wiki-➜%20moved%20to%20gitbook.io-8A2BE2?logo=gitbook&logoColor=white)](https://friflo.gitbook.io/friflo.engine.ecs)
 
 Examples using **Friflo.Engine.ECS** are part of the unit tests see:
 [Tests/ECS/Examples](https://github.com/friflo/Friflo.Json.Fliox/tree/main/Engine/src/Tests/ECS/Examples)

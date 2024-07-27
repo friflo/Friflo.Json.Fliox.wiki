@@ -1,4 +1,4 @@
-[![gitbook.io](https://img.shields.io/badge/Wiki-moved%20to%20gitbook.io-8A2BE2)](https://friflo.gitbook.io/friflo.engine.ecs)
+[![gitbook.io](https://img.shields.io/badge/Wiki-➜%20moved%20to%20gitbook.io-8A2BE2?logo=gitbook&logoColor=white)](https://friflo.gitbook.io/friflo.engine.ecs)
 
 The library can be build on all platforms a .NET SDK is available.  
 Build options:
